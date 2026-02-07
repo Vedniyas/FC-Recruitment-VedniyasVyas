@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC VIT Bhopal | Freelancing Club</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+        .glass { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .page-section { display: none; min-height: 100vh; padding-top: 100px; }
+        .active-section { display: block; animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .poster-yellow { color: #ffde59; }
+        .bg-poster-yellow { background-color: #ffde59; }
+        
+        /* Dropdown Animation */
+        #mobile-dropdown { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.3s ease-in-out; 
+        }
+        #mobile-dropdown.open { max-height: 300px; }
+    </style>
+</head>
+<body class="bg-[#0a0f1a] text-white">
+
+    <nav class="fixed w-full z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 py-4 flex justify-between items-center">
+            <div class="text-2xl font-extrabold tracking-tighter italic cursor-pointer" onclick="showPage('home')">
+                <span class="poster-yellow">Freelancing Club </span> 
+            </div>
+            
+            <div class="hidden md:flex space-x-10 text-sm font-semibold text-slate-300 items-center">
+                <a href="javascript:void(0)" onclick="showPage('home')" class="hover:text-yellow-400 transition nav-link" id="nav-home">Home</a>
+                <a href="javascript:void(0)" onclick="showPage('about')" class="hover:text-yellow-400 transition nav-link" id="nav-about">About</a>
+                <a href="javascript:void(0)" onclick="showPage('jobs')" class="hover:text-yellow-400 transition nav-link" id="nav-jobs">Jobs</a>
+                <button onclick="showPage('join')" class="bg-poster-yellow text-slate-900 px-6 py-2 rounded-full font-bold shadow-lg hover:scale-105 transition">
+                    Join Now
+                </button>
+            </div>
+
+            <div class="md:hidden flex items-center">
+                <button onclick="toggleDropdown()" class="text-2xl text-yellow-400 focus:outline-none p-2">
+                    <i class="fas fa-bars" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-dropdown" class="md:hidden bg-slate-900/95 border-t border-white/5">
+            <div class="flex flex-col p-6 space-y-4 text-center font-bold">
+                <a href="javascript:void(0)" onclick="showPage('home'); toggleDropdown()" class="text-slate-300 hover:text-yellow-400">Home</a>
+                <a href="javascript:void(0)" onclick="showPage('about'); toggleDropdown()" class="text-slate-300 hover:text-yellow-400">About</a>
+                <a href="javascript:void(0)" onclick="showPage('jobs'); toggleDropdown()" class="text-slate-300 hover:text-yellow-400">Jobs</a>
+                <a href="javascript:void(0)" onclick="showPage('join'); toggleDropdown()" class="poster-yellow">Join the Club</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="page-section active-section px-6">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12 pt-10">
+            <div class="lg:w-1/2 space-y-8">
+                <span class="px-4 py-2 rounded-full bg-yellow-500/10 text-yellow-400 text-xs font-bold uppercase tracking-widest border border-yellow-500/20">Recruitment is Live</span>
+                <h1 class="text-5xl md:text-8xl font-extrabold leading-[1.1]">Stop Working <br/><span class="poster-yellow italic">Alone.</span></h1>
+                <p class="text-slate-400 text-lg md:text-xl max-w-xl leading-relaxed">
+                    Elevate your freelance journey at VIT Bhopal. Connect with a professional network of creators and engineers.
+                </p>
+                <button onclick="showPage('join')" class="bg-white text-slate-900 px-8 py-4 rounded-xl font-bold hover:bg-yellow-400 transition">Get Started</button>
+            </div>
+            <div class="lg:w-1/2 w-full">
+                <div class="p-8 rounded-3xl bg-slate-800/40 border border-white/10 hover:border-yellow-400/30 transition">
+                    <h3 class="text-2xl font-bold mb-4 poster-yellow italic">Core Member Perks</h3>
+                    <ul class="space-y-3 text-slate-300">
+                        <li><i class="fas fa-check poster-yellow mr-2"></i> Real client projects & workflows</li>
+                        <li><i class="fas fa-check poster-yellow mr-2"></i> UI/UX wireframing & assets</li>
+                        <li><i class="fas fa-check poster-yellow mr-2"></i> Portfolio-worthy web development</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="page-section px-6">
+        <div class="max-w-4xl mx-auto text-center space-y-8">
+            <h2 class="text-4xl md:text-6xl font-bold">About the <span class="poster-yellow">Club</span></h2>
+            <p class="text-slate-400 text-lg leading-relaxed">
+                The Freelancing Club (FC) at VIT Bhopal is more than just a club; it's a professional ecosystem where students tackle mock client briefs and follow strict professional deadlines.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 text-left">
+                <div class="p-6 glass rounded-2xl">
+                    <h4 class="font-bold text-yellow-400 mb-2">Faculty Coordinators</h4>
+                    <p class="text-sm">Dr. M. Suresh <br> Dr. N.D. Patel</p>
+                </div>
+                <div class="p-6 glass rounded-2xl">
+                    <h4 class="font-bold text-yellow-400 mb-2">Student Coordinators</h4>
+                    <p class="text-sm">Nikhil Tiwari <br> Ananya Upadhyay</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="jobs" class="page-section px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12">Core Team <span class="poster-yellow">Positions</span></h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-6 bg-slate-800/30 border border-white/10 rounded-2xl">Technical Team</div>
+                <div class="p-6 bg-slate-800/30 border border-white/10 rounded-2xl">Design Team</div>
+                <div class="p-6 bg-slate-800/30 border border-white/10 rounded-2xl">Content Team</div>
+                <div class="p-6 bg-slate-800/30 border border-white/10 rounded-2xl">Social Media Team</div>
+                <div class="p-6 bg-slate-800/30 border border-white/10 rounded-2xl">Event Management</div>
+                <div class="p-6 bg-slate-800/30 border border-white/10 rounded-2xl">PR & Outreach</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="join" class="page-section px-6">
+        <div class="max-w-2xl mx-auto text-center glass p-10 rounded-[2.5rem]">
+            <h2 class="text-3xl md:text-5xl font-black mb-8 italic uppercase">Scan to <span class="poster-yellow">Apply</span></h2>
+            
+            <div class="bg-white p-6 rounded-3xl inline-block mb-8 shadow-2xl">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://docs.google.com/forms/d/e/1FAIpQLSe9L3vN7L5jgdoVMh5x3qcCh-edUJCKMs-BkmBzZ0xSUFHFIg/viewform" 
+                     alt="Google Form QR Code" 
+                     class="w-56 h-56 md:w-64 md:h-64">
+            </div>
+            
+            <p class="text-slate-400 font-medium max-w-sm mx-auto">
+                Scanning this will take you to the official Core Member application form for VIT Bhopal.
+            </p>
+            
+            <div class="mt-12 flex justify-center gap-12 border-t border-white/10 pt-8">
+                <div>
+                    <p class="text-xs text-slate-500 uppercase tracking-widest font-bold mb-1">Inquiry</p>
+                    <p class="text-sm font-bold">+91 9717452905</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Page Switching Logic
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active-section'));
+            document.getElementById(pageId).classList.add('active-section');
+            window.scrollTo(0, 0);
+        }
+
+        // Dropdown Menu Toggle
+        function toggleDropdown() {
+            const dropdown = document.getElementById('mobile-dropdown');
+            const icon = document.getElementById('menu-icon');
+            
+            dropdown.classList.toggle('open');
+            
+            if (dropdown.classList.contains('open')) {
+                icon.classList.replace('fa-bars', 'fa-times');
+            } else {
+                icon.classList.replace('fa-times', 'fa-bars');
+            }
+        }
+    </script>
+</body>
+</html>
